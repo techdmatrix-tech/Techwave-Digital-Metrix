@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | Techwave Digital Matrix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Contact Us</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contacts.html">Contacts</a>
+</nav>
+
+<div class="container">
+    <p>  Email: info@techwavedigitalmatrix.com</p>
+    <p>  CaLL Us: </p>
+    <p> +234 (0)7017739833</p>
+    <P> +234 (0)9112024021</p>
+    <p> +234 (0)8143144153</p>
+     
+    <a href="mailto:info@techwavedigitalmatrix.com" class="btn">Send Email</a>
+</div>
+
+<form id="contact-form" action="https://formspree.io/f/mgollnjw" method="POST" class="contact-form">
+  <h2>Contact Us</h2>
+
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" placeholder="Your message here..." required></textarea>
+
+  <button type="submit">Send Message</button>
+
+  <!-- Success and Error Messages -->
+  <p id="form-success">Your message was sent! Thank you.</p>
+  <p id="form-error">Oops! Something went wrong. Please try again.</p>
+</form>
+
+<!-- JavaScript for handling form submission -->
+<script>
+  const form = document.getElementById("contact-form");
+  const successMessage = document.getElementById("form-success");
+  const errorMessage = document.getElementById("form-error");
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    // Hide messages
+    successMessage.classList.remove("show");
+    errorMessage.classList.remove("show");
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        successMessage.classList.add("show"); // show success with fade
+        form.reset();
+      } else {
+        errorMessage.classList.add("show");   // show error with fade
+      }
+
+    } catch (error) {
+      errorMessage.classList.add("show");     // show error with fade
+    }
+  });
+</script>
+
+<footer>
+    &copy; 2026 Techwave Digital Matrix. All Rights Reserved.
+</footer>
+
+</body>
+</html>

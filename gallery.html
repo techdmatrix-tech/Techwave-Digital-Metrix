@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery | Techwave Digital Matrix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Project Gallery</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contacts.html">Contacts</a>
+</nav>
+
+<div class="gallery">
+
+    <div class="gallery-item">
+        <img src="images/project1.jpg" alt="Project 1">
+        <div class="overlay">CBT Lab</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project2.jpg" alt="Project 2">
+        <div class="overlay">Server Room</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project3.jpg" alt="Project 3">
+        <div class="overlay">Multipurpose Simulator</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project4.jpg" alt="Project 4">
+        <div class="overlay">Resource Center</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project5.jpg" alt="Project 5">
+        <div class="overlay">Smart Classroom 1</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project6.jpg" alt="Project 6">
+        <div class="overlay">Maintenance</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project7.jpg" alt="Project 7">
+        <div class="overlay">Smart Classroom 2</div>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="images/project8.jpg" alt="Project 8">
+        <div class="overlay">Smart Classroom 3</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project9.jpg" alt="Project 9">
+        <div class="overlay">MAN E-Library Center</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project10.jpg" alt="Project 10">
+        <div class="overlay">Multipurpose Classroom 2</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project11.jpg" alt="Project 11">
+        <div class="overlay">Nautical Navigation Complex</div>
+    </div>
+
+    <div class="gallery-item">
+        <img src="images/project12.jpg" alt="Project 12">
+        <div class="overlay">E-Library</div>
+    </div>
+
+    
+    <div class="gallery-item">
+        <img src="images/project13.jpg" alt="Project 13">
+        <div class="overlay">Advanced Networking</div>
+    </div>   
+    
+    <div class="gallery-item">
+        <img src="images/project14.jpg" alt="Project 14">
+        <div class="overlay">We Program for Your Websites</div>
+    </div> 
+   
+    <div class="gallery-item">
+        <img src="images/project15.jpg" alt="Project 15">
+        <div class="overlay">Supper Clonning</div>
+    </div> 
+
+    <div class="gallery-item">
+        <img src="images/project16.jpg" alt="Project 16">
+        <div class="overlay">Advanced Repairs</div>
+    </div>
+   
+    <div class="gallery-item">
+        <img src="images/project17.jpg" alt="Project 17">
+        <div class="overlay">Coding With HTML</div>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="images/project18.jpg" alt="Project 18">
+        <div class="overlay">Cleaner Energy solutions</div>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="images/project19.jpg" alt="Project 19">
+        <div class="overlay">AllienWare systems</div>
+    </div>
+    
+    <div class="gallery-item">
+        <img src="images/project20.jpg" alt="Project 20">
+        <div class="overlay">Solar Energy</div>
+    </div>
+    
+    </div>
+    </div>
+</div> <!-- ✅ VERY IMPORTANT: Closing gallery -->
+
+<!-- PRO Lightbox -->
+<div id="lightbox">
+    <span class="close-btn">&times;</span>
+
+    <span class="nav prev">&#10094;</span>
+    <img id="lightbox-img">
+    <span class="nav next">&#10095;</span>
+
+    <div id="image-counter"></div>
+</div>>
+
+<footer>
+    &copy; 2026 Techwave Digital Matrix. All Rights Reserved.
+</footer>
+
+<script>
+const images = document.querySelectorAll(".gallery-item img");
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const closeBtn = document.querySelector(".close-btn");
+const prevBtn = document.querySelector(".prev");
+const nextBtn = document.querySelector(".next");
+const counter = document.getElementById("image-counter");
+
+let currentIndex = 0;
+
+function showImage(index) {
+    lightboxImg.src = images[index].src;
+    counter.textContent = (index + 1) + " / " + images.length;
+}
+
+images.forEach((img, index) => {
+    img.addEventListener("click", () => {
+        currentIndex = index;
+        lightbox.style.display = "flex";
+        showImage(currentIndex);
+    });
+});
+
+nextBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    showImage(currentIndex);
+});
+
+prevBtn.addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showImage(currentIndex);
+});
+
+closeBtn.addEventListener("click", () => {
+    lightbox.style.display = "none";
+});
+
+lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+        lightbox.style.display = "none";
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (lightbox.style.display === "flex") {
+        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowLeft") prevBtn.click();
+        if (e.key === "Escape") lightbox.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

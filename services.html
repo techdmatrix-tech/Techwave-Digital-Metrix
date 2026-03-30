@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Services | Techwave Digital Matrix</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Our Services</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contacts.html">Contacts</a>
+</nav>
+<div class="container">
+
+<h1>Our Services</h1>
+
+<p>We provide technical services.</p>
+
+</div>
+
+<div class="container">
+    <ul class="services">
+        <li><a href="#lab">Computer Lab Setup</a></li>
+        <li><a href="#cbt">State-of-the-Art CBT System Design & Implementation</a></li>
+        <li><a href="#maintenance">Computer Hardware & Software Maintenance</a></li>
+        <li><a href="#web">Website & App Development</a></li>
+        <li><a href="#solar">Solar System Installation & Maintenance</a></li>
+        <li><a href="#consult">General Contract & Consultancy Services</a></li>
+        <li><a href="cct">Advanced CCTV Cameras installations</a></li>
+    </ul>
+</div>
+
+<section id="lab" class="service-details">
+<h2>Computer Lab Setup</h2>
+<p>
+We design and build modern computer laboratories using advanced technology
+such as fiber optic networking, CAT6 structured cabling, high-performance
+G11 CPU computers, centralized servers, and smart power systems to create
+efficient learning environments.
+</p>
+</section>
+
+<section id="cbt" class="service-details">
+<h2>State-of-the-Art CBT System Design</h2>
+<p>
+We develop secure and scalable Computer Based Test (CBT) systems for
+schools, institutions, and government agencies.
+</p>
+</section>
+
+<section id="maintenance" class="service-details">
+<h2>Computer Hardware & Software Maintenance</h2>
+<p>
+We provide professional computer maintenance including hardware repair,
+OS installation, virus removal, and system optimization.
+</p>
+</section>
+
+<section id="web" class="service-details">
+<h2>Website & App Development</h2>
+<p>
+We develop responsive websites and applications for businesses and
+organizations.
+</p>
+</section>
+
+<section id="solar" class="service-details">
+<h2>Solar System Installation</h2>
+<p>
+We install efficient solar power systems including solar panels,
+inverters, batteries, and backup power solutions.
+</p>
+</section>
+
+<section id="consult" class="service-details">
+<h2>General Contract & Consultancy</h2>
+<p>
+We provide ICT consultancy, infrastructure deployment, and technology
+project management.
+</p>
+</section>
+
+<section id="cctv" class="service-details">
+<h2>Advanced CCTV Cameras installations</h2>
+<p>
+Advanced Survelance System, infrastructure deployment, and technology
+project management.
+</p>
+</section>
+
+<footer>
+    &copy; 2026 Techwave Digital Matrix. All Rights Reserved.
+</footer>
+<script>
+const links = document.querySelectorAll(".services a");
+const sections = document.querySelectorAll(".service-details");
+
+links.forEach(link => {
+link.addEventListener("click", function(e){
+
+e.preventDefault();
+
+sections.forEach(section=>{
+section.classList.remove("active");
+});
+
+const target = document.querySelector(this.getAttribute("href"));
+target.classList.add("active");
+
+});
+});
+</script>
+</body>
+</html>
